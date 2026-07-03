@@ -65,4 +65,4 @@ if (-not (Test-Path $glmConfig)) {
 }
 
 Write-Host ""
-Write-Host "Setup check complete. See docs/setup.md for full onboarding."
+Write-Host "Setup check complete. See README.md and CLAUDE.md for onboarding."

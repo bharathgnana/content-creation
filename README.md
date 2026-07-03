@@ -33,7 +33,7 @@ npm run render:whatsapp  # timestamped 1080p + WhatsApp MP4
 | HTML-based motion (no React) | **B-alt** | Hyperframes (HeyGen OSS) | Agent writes HTML → MP4 |
 | App guides from screen recordings | **C** | video-use | Needs ffmpeg + ElevenLabs key |
 
-Full decision guide: [docs/workflow-guide.md](docs/workflow-guide.md)
+Full workflow paths are documented in [CLAUDE.md](CLAUDE.md) and [templates/README.md](templates/README.md).
 
 ## Folder layout
 
@@ -44,7 +44,7 @@ Content_Creation/
 ├── skills-lock.json          ← pinned skill versions
 ├── .agents/skills/           ← installed skills (remotion-production, stop-slop, …)
 ├── .claude/settings.json.example
-├── docs/                     ← setup, workflows, production learnings
+├── docs/                     ← local notes, drafts (gitignored)
 ├── templates/                ← cloneable project scaffolds
 │   └── remotion-explainer/   ← generic Remotion explainer template
 ├── projects/                 ← local project folders (gitignored — create per engagement)
@@ -74,7 +74,7 @@ Content_Creation/
 
 ## Production playbook
 
-See [docs/learnings-remotion-production.md](docs/learnings-remotion-production.md) for the full playbook (audio-first timing, color arcs, logo blending, WhatsApp compression, multi-agent handover).
+Conventions and production patterns are in [CLAUDE.md](CLAUDE.md).
 
 ## Skills in this workspace
 

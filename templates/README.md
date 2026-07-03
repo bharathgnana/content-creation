@@ -23,7 +23,7 @@ Cloneable scaffolds for new video projects. Used by `scripts/new-project.ps1`.
 
 1. Create `templates/<template-name>/` with the files above.
 2. Update `scripts/new-project.ps1` to support `-Type <template-name>`.
-3. Document in this README and in `docs/workflow-guide.md`.
+3. Document in this README and in `CLAUDE.md`.
 
 ## Future templates (not yet built)
 
@@ -33,4 +33,4 @@ Cloneable scaffolds for new video projects. Used by `scripts/new-project.ps1`.
 | `hyperframes-html` | Path B-alt | HTML + GSAP motion scaffold |
 | `video-use-edit` | Path C | Raw footage folder + edit brief |
 
-Contributions welcome — follow the patterns in `docs/learnings-remotion-production.md`.
+Contributions welcome — follow the patterns in `CLAUDE.md`.
