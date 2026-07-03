@@ -1,0 +1,16 @@
+{
+  "title": "{{PROJECT_TITLE}}",
+  "compositionId": "{{COMPOSITION_ID}}",
+  "outputPrefix": "{{OUTPUT_PREFIX}}",
+  "voice": "en-IN-PrabhatNeural",
+  "voiceRate": "-4%",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "brand": {
+    "accentStart": "#e8b54a",
+    "accentEnd": "#3fd0e0",
+    "base": "#0d1023",
+    "text": "#f4ecd8"
+  }
+}

@@ -1,0 +1,57 @@
+# =============================================================================
+# Company-specific content — keep locally, never commit
+# =============================================================================
+
+# Local video projects (scaffold with: scripts/new-project.ps1)
+projects/*/
+!projects/README.md
+!projects/.gitkeep
+
+# Legacy or duplicate project folders at workspace root
+vedakrita-video/
+*_video/
+
+# Company-named files anywhere in the workspace
+*vedakrita*
+*Vedakrita*
+**/VedakritaAI/
+
+# =============================================================================
+# Per-project generated assets (regenerate per project)
+# =============================================================================
+**/public/audio/
+**/public/images/
+**/public/logos/
+**/public/footage/
+
+# Project handover and plan artifacts (created per engagement)
+**/HANDOVER.md
+**/plans/
+**/brief.md
+**/whatsapp-summary.txt
+
+# =============================================================================
+# Build outputs
+# =============================================================================
+node_modules/
+
+**/out/
+*.mp4
+*.log
+
+# =============================================================================
+# OS / editor
+# =============================================================================
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# =============================================================================
+# Secrets
+# =============================================================================
+.env
+.env.*
+!.env.example
+.claude/settings.json

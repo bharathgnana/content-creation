@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "899b84384f74f540ea5284d9b2e9234e050998b42eacc805410b518d4226c0b3"
+    },
+    "remotion-production": {
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-production/SKILL.md",
+      "computedHash": "d26676f4db02d752e8486b16eef22177e6a1936d7bbda424773775a5f979f5e8"
+    },
+    "setup-guide": {
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/setup-guide/SKILL.md",
+      "computedHash": "955df261f464d88bb2747653901bce8e6cca047865df1fd53c7a1eff511545a7"
+    },
+    "stop-slop": {
+      "source": "hardikpandya/stop-slop",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "5c1c27a2c9f80806b8cfa4364882d4caf10cd735fad4fa7b8a87d7430c220934"
+    }
+  }
+}
