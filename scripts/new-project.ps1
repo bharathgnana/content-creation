@@ -63,7 +63,7 @@ $subs = @{
     "{{PROJECT_TITLE}}"  = $Title
     "{{COMPOSITION_ID}}" = $CompositionId
     "{{OUTPUT_PREFIX}}"  = $OutputPrefix
-    "{{ONE_LINE_SUMMARY}}" = "$Title — video production"
+    "{{ONE_LINE_SUMMARY}}" = "$Title - video production"
     "{{PLAN_FILENAME}}"  = "$Name-plan.md"
     "{{GOAL_DESCRIPTION}}" = "Produce a professional explainer video for $Title."
 }
@@ -75,17 +75,22 @@ function Apply-Substitutions([string]$text) {
     return $text
 }
 
+function Write-Utf8NoBom([string]$path, [string]$text) {
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($path, $text, $utf8NoBom)
+}
+
 # brief.md
 $brief = Apply-Substitutions (Get-Content "$templateDir\BRIEF.template.md" -Raw)
-Set-Content (Join-Path $projectDir "brief.md") $brief -Encoding UTF8
+Write-Utf8NoBom (Join-Path $projectDir "brief.md") $brief
 
 # plan
 $plan = Apply-Substitutions (Get-Content "$templateDir\PLAN.template.md" -Raw)
-Set-Content (Join-Path $projectDir "plans\$Name-plan.md") $plan -Encoding UTF8
+Write-Utf8NoBom (Join-Path $projectDir "plans\$Name-plan.md") $plan
 
 # project.json
 $projJson = Apply-Substitutions (Get-Content "$templateDir\project.json" -Raw)
-Set-Content (Join-Path $projectDir "project.json") $projJson -Encoding UTF8
+Write-Utf8NoBom (Join-Path $projectDir "project.json") $projJson
 
 # whatsapp summary template (keep as reference)
 Copy-Item "$templateDir\whatsapp-summary.template.txt" (Join-Path $projectDir "whatsapp-summary.template.txt")
@@ -98,6 +103,8 @@ $pkg = @{
     description = "$Title (Remotion)"
     scripts = @{
         dev = "remotion studio"
+        "qa:layout" = "powershell -ExecutionPolicy Bypass -File scripts/qa-remotion-layout.ps1"
+        "qa:assets" = "powershell -ExecutionPolicy Bypass -File scripts/qa-generated-video.ps1"
         render = "powershell -ExecutionPolicy Bypass -File scripts/render.ps1"
         "render:whatsapp" = "powershell -ExecutionPolicy Bypass -File scripts/render.ps1 -WhatsApp"
     }
@@ -112,10 +119,10 @@ $pkg = @{
         typescript = "^5.5.0"
     }
 } | ConvertTo-Json -Depth 4
-Set-Content (Join-Path $projectDir "package.json") $pkg -Encoding UTF8
+Write-Utf8NoBom (Join-Path $projectDir "package.json") $pkg
 
 # Minimal tsconfig + remotion config
-@'
+$tsconfig = @'
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -131,14 +138,16 @@ Set-Content (Join-Path $projectDir "package.json") $pkg -Encoding UTF8
   },
   "include": ["src"]
 }
-'@ | Set-Content (Join-Path $projectDir "tsconfig.json") -Encoding UTF8
+'@
+Write-Utf8NoBom (Join-Path $projectDir "tsconfig.json") $tsconfig
 
-@'
+$remotionConfig = @'
 import { Config } from "@remotion/cli/config";
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setCodec("h264");
-'@ | Set-Content (Join-Path $projectDir "remotion.config.ts") -Encoding UTF8
+'@
+Write-Utf8NoBom (Join-Path $projectDir "remotion.config.ts") $remotionConfig
 
 Write-Host ""
 Write-Host "Project created at: projects\$Name"

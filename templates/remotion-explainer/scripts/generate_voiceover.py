@@ -30,7 +30,7 @@ DEFAULT_RATE = "-4%"
 
 def load_config() -> tuple[str, str]:
     if CONFIG_PATH.exists():
-        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
         return cfg.get("voice", DEFAULT_VOICE), cfg.get("voiceRate", DEFAULT_RATE)
     return DEFAULT_VOICE, DEFAULT_RATE
 

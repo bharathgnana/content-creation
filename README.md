@@ -1,6 +1,6 @@
 # Content Creation Workspace
 
-Team workspace for producing professional marketing videos, explainers, and app guides using **Claude Code / Cursor + GLM 5.2** and open-source video skills — no paid video SaaS required.
+Team workspace for producing professional marketing videos, explainers, and app guides using **Claude Code / Cursor + GLM 5.2**, deterministic Remotion, and optional Higgsfield motion augmentation.
 
 ## Quick start (30 minutes)
 
@@ -21,6 +21,9 @@ copy .claude\settings.json.example .claude\settings.json
 cd projects\acme-intro
 npm install
 npm run dev              # preview in browser
+# After composition: set qa.frames in project.json, then render and inspect QA PNGs
+npm run qa:layout
+npm run qa:layout -- -MarkReviewed
 npm run render:whatsapp  # timestamped 1080p + WhatsApp MP4
 ```
 
@@ -30,10 +33,12 @@ npm run render:whatsapp  # timestamped 1080p + WhatsApp MP4
 |------|------|------|-------|
 | Fastest first video (this week) | **A** | OpenMontage | Single prompt, local pipeline |
 | Branded, repeatable series | **B** | Remotion Superpowers | This repo's `templates/remotion-explainer` |
+| Optional cinematic AI motion | **B add-on** | Higgsfield | Start-image video augmentation with credit calibration and visual QA |
 | HTML-based motion (no React) | **B-alt** | Hyperframes (HeyGen OSS) | Agent writes HTML → MP4 |
 | App guides from screen recordings | **C** | video-use | Needs ffmpeg + ElevenLabs key |
 
 Full workflow paths are documented in [CLAUDE.md](CLAUDE.md) and [templates/README.md](templates/README.md).
+For Higgsfield capabilities, safe credit use, and the required generated-asset review gate, read [HIGGSFIELD.md](HIGGSFIELD.md).
 
 ## Folder layout
 
@@ -62,6 +67,8 @@ Content_Creation/
 5. **Multi-agent handover** — use `HANDOVER.md` + plan-file todo tracking when splitting work across agents.
 6. **stop-slop on narration** — run the stop-slop skill on every script before TTS.
 7. **Company projects stay local** — everything under `projects/<name>/` is gitignored; only templates ship in the repo.
+8. **Visual QA is a gate** — configure `qa.frames`, inspect `npm run qa:layout` outputs, and mark the review before a timestamped deliverable render.
+9. **Generated video is never trusted blindly** — follow [HIGGSFIELD.md](HIGGSFIELD.md): calibrate one clip, sample and scrub it, and exclude invented text or unstable visuals.
 
 ## Prerequisites
 

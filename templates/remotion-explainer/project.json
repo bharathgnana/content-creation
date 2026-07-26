@@ -7,6 +7,10 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
+  "renderConcurrency": 2,
+  "qa": {
+    "frames": []
+  },
   "brand": {
     "accentStart": "#e8b54a",
     "accentEnd": "#3fd0e0",
