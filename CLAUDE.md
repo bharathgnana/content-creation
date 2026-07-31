@@ -12,11 +12,26 @@ Use **GLM 5.2** via z.ai (configured in `.claude/settings.json`). Reserve Opus o
 2. **Script** — Draft per-scene narration. Run **stop-slop** skill on the script. Get user approval before TTS.
 3. **Plan** — Create a plan file with scene timings, visual direction, and todos. Update todo statuses as you work.
 4. **Audio first** — Generate voiceover per scene (`scripts/generate_voiceover.py`). Hardcode durations in `src/timing.ts`.
-5. **Assets** — Backdrops in `public/images/`, logo in `public/logos/`, music in `public/audio/`. For optional Higgsfield motion, read [HIGGSFIELD.md](HIGGSFIELD.md), estimate credits, calibrate one clip, and reject unintended generated text or logos before integration.
+5. **Assets** — Backdrops in `public/images/`, generated clips in `public/footage/`, logo in `public/logos/`, and music in `public/audio/`. Describe optional motion in `video-jobs.json`, then run `npm run video:plan`. Simple non-exact shots may use a certified local WanGP worker; complex paid shots require explicit Higgsfield approval. Reject unintended generated text or logos before integration.
 6. **Compose** — Build Remotion scenes. Audio drives all timing. Use `<Audio>` from Remotion, never HTML audio. Put all product copy, labels, diagrams, and lockups in deterministic Remotion layers, not inside generated footage.
-7. **Visual QA** — Set at least three entry/middle/late `qa.frames` in `project.json`. Run `npm run qa:layout`, inspect every PNG plus generated-asset samples, then run `npm run qa:layout -- -MarkReviewed`. Re-run after source or asset changes.
+7. **Visual QA** — Set at least three entry/middle/late `qa.frames` in `project.json`. Run `npm run qa:layout`, inspect every PNG plus the start, middle, end, and intervening motion of each generated asset, then run `npm run qa:layout -- -MarkReviewed`. Re-run after source or asset changes.
 8. **Render** — `npm run render` or `npm run render:whatsapp`. The render gate checks that visual QA is current; `-SkipVisualQA` is for local development only, never a handover.
 9. **Handover** — If splitting across agents, write `HANDOVER.md` with exact state, constraints, and remaining todos.
+
+## Generated-video routing (mandatory)
+
+The default policy is `hybrid-local-first-v1`. Apply it to every job in `video-jobs.json`:
+
+- Mark shots containing exact UI, readable copy, logos, source cards, diagrams, code, or branded geometry with `exactContent: true`. Route them to `remotion` or `static`; never ask a video model to reproduce exact content.
+- For non-exact shots, use `provider: auto` and assign an integer `complexityScore`. Scores `0`–`7` route to WanGP; scores `8` and above route to Higgsfield under the template's threshold.
+- Set `cloudPolicy` on every job. `allowed` permits an otherwise eligible Higgsfield route; `denied` forces an automatic complex route to the configured deterministic fallback and makes an explicit Higgsfield request invalid.
+- Respect `videoGeneration.wangp.enabled` and `videoGeneration.higgsfield.enabled`. An automatic route to a disabled provider uses the configured deterministic fallback; an explicit request for a disabled provider is invalid.
+- WanGP is eligible only when `GET /readyz` reports a ready, certified worker. GPU vendor detection is insufficient. A DGX Spark must pass the worker certification, available-memory gate, and smoke test in [WANGP.md](WANGP.md).
+- Run `npm run video:plan` and record the chosen route before generation. `npm run video:generate` does not authorize paid jobs.
+- A reviewed paid plan may be run with `npm run video:generate -- --approve-paid`. This flag is per run; never add it to the package script or assume approval from a previous run. The adapter runs a Higgsfield cost command before create and records the estimate. Manually compare the estimate with the current balance: `maxBalanceFraction: 0.70` is an operator-reviewed policy, not an automatic balance-schema parser.
+- If the local worker is unavailable, use the configured `static`/Remotion treatment. If an accepted job fails, stop and diagnose it or deliberately choose the static treatment. Never retry either condition on Higgsfield or another paid provider automatically.
+
+Provider choice does not waive generated-asset QA. Follow [WANGP.md](WANGP.md) for local operations and [HIGGSFIELD.md](HIGGSFIELD.md) for cost estimation and paid authorization.
 
 ## Output naming (mandatory)
 
@@ -41,7 +56,22 @@ Each project has a `project.json`:
   "compositionId": "AcmeIntro",
   "outputPrefix": "Acme_Intro",
   "voice": "en-IN-PrabhatNeural",
-  "voiceRate": "-4%"
+  "voiceRate": "-4%",
+  "videoGeneration": {
+    "policyVersion": "hybrid-local-first-v1",
+    "complexityThreshold": 8,
+    "onLocalUnavailable": "static",
+    "wangp": {
+      "enabled": true,
+      "url": "http://127.0.0.1:8765",
+      "maxConcurrency": 1
+    },
+    "higgsfield": {
+      "enabled": true,
+      "explicitPaidApproval": true,
+      "maxBalanceFraction": 0.70
+    }
+  }
 }
 ```
 
@@ -66,6 +96,7 @@ When handing off to another agent session, write `HANDOVER.md` with:
 - Completed steps (do not redo)
 - Exact file paths and audio durations
 - Environment constraints (available MCP tools, API keys)
+- Planned video routes, WanGP certification/readiness, and whether paid generation was explicitly approved
 - Remaining todos with acceptance checklist
 
 ## Do not
@@ -75,4 +106,5 @@ When handing off to another agent session, write `HANDOVER.md` with:
 - Regenerate voiceover unless the script changed
 - Use remotion-media MCP unless it is configured in the workspace
 - Use generated footage with unintended text, word fragments, logos, watermarks, product UI, or geometry drift; exclude or regenerate it instead
+- Put `--approve-paid` in an npm script, treat old approval as current approval, or convert a local failure into a paid request
 - Render a deliverable after a layout or asset change without refreshing visual QA

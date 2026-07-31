@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "certified_at": "2026-07-31T12:00:00+05:30",
+  "expires_at": "2026-10-29T12:00:00+05:30",
+  "device_name": "NVIDIA GB10",
+  "compute_capability": [
+    12,
+    1
+  ],
+  "profile_digests": {
+    "simple-720p": "copy-the-current-digest-from-v1-capabilities"
+  }
+}

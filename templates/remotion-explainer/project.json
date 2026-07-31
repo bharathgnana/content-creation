@@ -8,6 +8,21 @@
   "width": 1920,
   "height": 1080,
   "renderConcurrency": 2,
+  "videoGeneration": {
+    "policyVersion": "hybrid-local-first-v1",
+    "complexityThreshold": 8,
+    "onLocalUnavailable": "static",
+    "wangp": {
+      "enabled": true,
+      "url": "http://127.0.0.1:8765",
+      "maxConcurrency": 1
+    },
+    "higgsfield": {
+      "enabled": true,
+      "explicitPaidApproval": true,
+      "maxBalanceFraction": 0.70
+    }
+  },
   "qa": {
     "frames": []
   },

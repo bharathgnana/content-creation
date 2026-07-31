@@ -40,6 +40,11 @@ vedakrita-video/
 # =============================================================================
 node_modules/
 
+# Python bytecode and local worker runtime state
+__pycache__/
+*.py[cod]
+workers/wangp/var/
+
 **/out/
 *.mp4
 *.log

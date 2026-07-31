@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "name": "simple-720p",
+  "description": "Short Wan 2.1 1.3B text-to-video shot. Replace settings with a known-good Export Settings payload from the installed WanGP version before certifying.",
+  "settings": {
+    "model_type": "t2v_1.3B",
+    "prompt": "A restrained abstract background with slow coherent motion",
+    "negative_prompt": "text, lettering, logo, watermark, unstable geometry, rapid camera motion",
+    "resolution": "1280x720",
+    "num_inference_steps": 30,
+    "video_length": 97,
+    "duration_seconds": 4,
+    "force_fps": 24,
+    "seed": -1
+  },
+  "overrides": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "min_length": 1,
+      "max_length": 2000
+    },
+    "negative_prompt": {
+      "type": "string",
+      "max_length": 2000
+    },
+    "seed": {
+      "type": "integer",
+      "min": -1,
+      "max": 2147483647
+    },
+    "duration_seconds": {
+      "type": "number",
+      "min": 2,
+      "max": 6
+    },
+    "video_length": {
+      "type": "integer",
+      "min": 49,
+      "max": 145
+    },
+    "force_fps": {
+      "type": "integer",
+      "min": 24,
+      "max": 24
+    },
+    "num_inference_steps": {
+      "type": "integer",
+      "min": 4,
+      "max": 40
+    },
+    "resolution": {
+      "type": "string",
+      "enum": [
+        "1280x704",
+        "1280x720"
+      ]
+    }
+  }
+}

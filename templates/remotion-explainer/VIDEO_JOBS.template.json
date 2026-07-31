@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "scene-01-background",
+      "enabled": false,
+      "provider": "auto",
+      "cloudPolicy": "allowed",
+      "exactContent": false,
+      "complexityScore": 3,
+      "prompt": "A restrained cinematic background with one slow camera push and clear negative space",
+      "negativePrompt": "No text, letters, numbers, logos, watermarks, UI, geometry drift, or camera shake",
+      "durationSeconds": 5,
+      "resolution": "720p",
+      "generateAudio": false,
+      "wangp": {
+        "profile": "simple-720p"
+      },
+      "output": "public/footage/scene-01-background.mp4"
+    }
+  ]
+}

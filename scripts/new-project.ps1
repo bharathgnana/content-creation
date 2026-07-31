@@ -47,7 +47,9 @@ Write-Host "  OutputPrefix:  $OutputPrefix"
 
 New-Item -ItemType Directory -Force $projectDir | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $projectDir "plans") | Out-Null
+New-Item -ItemType Directory -Force (Join-Path $projectDir "config\wangp") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $projectDir "public\audio") | Out-Null
+New-Item -ItemType Directory -Force (Join-Path $projectDir "public\footage") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $projectDir "public\images") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $projectDir "public\logos") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $projectDir "out") | Out-Null
@@ -92,6 +94,10 @@ Write-Utf8NoBom (Join-Path $projectDir "plans\$Name-plan.md") $plan
 $projJson = Apply-Substitutions (Get-Content "$templateDir\project.json" -Raw)
 Write-Utf8NoBom (Join-Path $projectDir "project.json") $projJson
 
+# video generation job manifest
+$videoJobs = Apply-Substitutions (Get-Content "$templateDir\VIDEO_JOBS.template.json" -Raw)
+Write-Utf8NoBom (Join-Path $projectDir "video-jobs.json") $videoJobs
+
 # whatsapp summary template (keep as reference)
 Copy-Item "$templateDir\whatsapp-summary.template.txt" (Join-Path $projectDir "whatsapp-summary.template.txt")
 
@@ -103,6 +109,9 @@ $pkg = @{
     description = "$Title (Remotion)"
     scripts = @{
         dev = "remotion studio"
+        "video:plan" = "node scripts/generate-video.mjs --plan-only"
+        "video:generate" = "node scripts/generate-video.mjs"
+        "test:video-router" = "node --test scripts/tests/video-router.test.mjs"
         "qa:layout" = "powershell -ExecutionPolicy Bypass -File scripts/qa-remotion-layout.ps1"
         "qa:assets" = "powershell -ExecutionPolicy Bypass -File scripts/qa-generated-video.ps1"
         render = "powershell -ExecutionPolicy Bypass -File scripts/render.ps1"
@@ -156,4 +165,5 @@ Write-Host "Next steps:"
 Write-Host "  cd projects\$Name"
 Write-Host "  npm install"
 Write-Host "  Edit brief.md and plans\$Name-plan.md"
+Write-Host "  Edit video-jobs.json, then run npm run video:plan before generating footage"
 Write-Host "  Open in Claude Code and prompt: Read CLAUDE.md and brief.md, then build the video."
