@@ -57,12 +57,10 @@ function externalJobId(value) {
   return value?.job?.id ?? value?.jobId ?? value?.job_id ?? value?.id;
 }
 
-function resultUrl(value) {
+function artifactUrl(value) {
   return (
     value?.downloadUrl ??
     value?.download_url ??
-    value?.resultUrl ??
-    value?.result_url ??
     value?.result?.url ??
     value?.output?.url ??
     value?.artifacts?.[0]?.download_url ??
@@ -111,9 +109,15 @@ export function wangpIdempotencyKey(jobId, requestBody) {
   return `content-generation-${digest}`;
 }
 
-async function atomicDownload(response, outputPath) {
+async function atomicDownload(response, outputPath, label) {
   if (!response.ok || !response.body) {
     throw new WanGpJobError(`WanGP result download failed with HTTP ${response.status}`);
+  }
+  const contentType = (response.headers.get("content-type") ?? "").toLowerCase();
+  if (contentType.includes("json") || contentType.startsWith("text/")) {
+    throw new WanGpJobError(
+      `${label} returned ${contentType || "a non-video response"} instead of media`,
+    );
   }
   await mkdir(path.dirname(outputPath), { recursive: true });
   const partialPath = `${outputPath}.part-${process.pid}`;
@@ -189,7 +193,7 @@ export function createWanGpProvider(options = {}) {
         redirect: "error",
         signal: controller.signal,
       });
-      await atomicDownload(response, outputPath);
+      await atomicDownload(response, outputPath, label);
     } catch (error) {
       if (controller.signal.aborted) {
         throw new WanGpJobError(
@@ -223,7 +227,7 @@ export function createWanGpProvider(options = {}) {
       if (contentType.includes("json")) {
         body = await readJson(response, "WanGP result endpoint");
       } else {
-        await atomicDownload(response, outputPath);
+        await atomicDownload(response, outputPath, "WanGP result endpoint");
       }
     } catch (error) {
       if (controller.signal.aborted) {
@@ -269,7 +273,7 @@ export function createWanGpProvider(options = {}) {
       return;
     }
 
-    const candidate = resultUrl(value);
+    const candidate = artifactUrl(value);
     if (candidate) {
       const url = new URL(candidate, `${baseUrl}/`);
       if (url.origin !== new URL(baseUrl).origin) {

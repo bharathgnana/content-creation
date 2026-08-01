@@ -8,6 +8,9 @@
   "width": 1920,
   "height": 1080,
   "renderConcurrency": 2,
+  "renderMuted": false,
+  "expectedDurationSeconds": null,
+  "durationToleranceSeconds": 0.05,
   "videoGeneration": {
     "policyVersion": "hybrid-local-first-v1",
     "complexityThreshold": 8,

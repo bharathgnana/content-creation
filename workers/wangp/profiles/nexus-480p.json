@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "name": "nexus-480p",
+  "description": "DGX Spark bring-up profile for Wan2.1 Nexus 1.3B text-to-video, validated on 2026-07-31. Recertify against the installed WanGP revision.",
+  "settings": {
+    "settings_version": 2.66,
+    "model_type": "t2v_nexus_1.3B",
+    "prompt": "A single small white paper boat drifting slowly across a calm midnight pond, gentle circular ripples, soft blue moonlight, cinematic reflections, one coherent subject, smooth restrained motion",
+    "negative_prompt": "text, letters, numbers, subtitles, logo, watermark, multiple boats, people, hands, object duplication, abrupt movement, camera shake, cuts, flicker, unstable geometry",
+    "resolution": "832x480",
+    "flow_shift": 5,
+    "sample_solver": "unipc",
+    "video_length": 97,
+    "duration_seconds": 4,
+    "force_fps": 24,
+    "seed": 347821,
+    "num_inference_steps": 6,
+    "guidance_scale": 1,
+    "repeat_generation": 1,
+    "alt_prompt": "",
+    "multi_prompts_gen_type": "PG",
+    "postprocess_audio": "",
+    "replace_voice_method": "",
+    "replace_voice_sample": null,
+    "replace_voice_sample2": null,
+    "video_prompt_type": "",
+    "image_prompt_type": ""
+  },
+  "overrides": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "min_length": 1,
+      "max_length": 2000
+    },
+    "negative_prompt": {
+      "type": "string",
+      "max_length": 2000
+    },
+    "seed": {
+      "type": "integer",
+      "min": -1,
+      "max": 2147483647
+    },
+    "duration_seconds": {
+      "type": "number",
+      "min": 2,
+      "max": 6
+    },
+    "video_length": {
+      "type": "integer",
+      "min": 49,
+      "max": 145
+    },
+    "force_fps": {
+      "type": "integer",
+      "min": 24,
+      "max": 24
+    },
+    "num_inference_steps": {
+      "type": "integer",
+      "min": 6,
+      "max": 6
+    },
+    "resolution": {
+      "type": "string",
+      "enum": ["832x480"]
+    }
+  }
+}

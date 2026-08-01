@@ -46,6 +46,18 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ProfileError, "unsafe override"):
             ProfileStore(self.directory).load_all()
 
+    def test_nexus_profile_matches_reviewed_dgx_spark_snapshot(self) -> None:
+        profile_directory = Path(__file__).resolve().parents[1] / "profiles"
+        profile = ProfileStore(profile_directory).load_all()["nexus-480p"]
+        self.assertEqual(profile.settings["model_type"], "t2v_nexus_1.3B")
+        self.assertEqual(profile.settings["resolution"], "832x480")
+        self.assertEqual(profile.settings["video_length"], 97)
+        self.assertEqual(profile.settings["force_fps"], 24)
+        self.assertEqual(
+            profile.digest,
+            "821254fc820cb55bdd79db8e67049f055b9dd7ea67a78b34320d964b9abdccc4",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

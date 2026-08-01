@@ -124,6 +124,11 @@ curl -sS http://127.0.0.1:8765/v1/jobs \
 Reusing the same key and canonical request returns the original job. Reusing it
 for different content returns `409 idempotency_conflict`.
 
+A restart marks an active job failed because WanGP does not expose enough state
+to prove its outcome. Replaying the same idempotency key returns that failed
+record. Review the interruption, then use a new revision/key for an intentional
+retry.
+
 A successful result contains opaque download metadata:
 
 ```json
@@ -140,6 +145,26 @@ A successful result contains opaque download metadata:
   ]
 }
 ```
+
+The `result_url` field returned by the job-status endpoint names this JSON
+manifest. Fetch `artifacts[].download_url` to receive the video bytes. Do not
+save the result manifest under an `.mp4` name. Callers should keep the
+same-origin check and probe the downloaded media before reporting completion.
+
+## DGX Spark runtime notes
+
+Build [Dockerfile.dgx-spark](Dockerfile.dgx-spark) with the WanGP checkout as
+the Docker context. The file records the ARM64 CUDA stack that passed a real
+CUDA operation and a reviewed four-second Nexus render on 2026-07-31. The
+tracked [nexus-480p profile](profiles/nexus-480p.json) uses 832×480, 24 fps, 97
+frames, and six steps. Any driver, image, WanGP revision, profile, or model
+change requires a new smoke certification.
+
+Use `--gpus all` for the worker container and test CUDA from inside that
+container. Some DGX Spark hosts do not expose a useful direct host GPU probe
+even though the NVIDIA container runtime works. Set `HF_HUB_DISABLE_XET=1` for
+the validated model-download path. Check large weight hashes before
+certification if a transfer stalls or resumes.
 
 ## Tests
 

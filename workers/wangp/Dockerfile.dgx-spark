@@ -1,0 +1,44 @@
+# Build with the WanGP checkout as the Docker context:
+# docker build -f /path/to/content-creation/workers/wangp/Dockerfile.dgx-spark \
+#   -t content-wangp-gb10:YYYY-MM-DD /path/to/Wan2GP
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    HF_HUB_DISABLE_XET=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        cmake \
+        ffmpeg \
+        git \
+        libgl1 \
+        libglib2.0-0 \
+        libportaudio2 \
+        libsndfile1 \
+        ninja-build \
+    && rm -rf /var/lib/apt/lists/*
+
+# This CUDA 13 stack passed a real CUDA matrix operation and WanGP smoke render
+# on an ARM64 DGX Spark with a GB10 on 2026-07-31. Recertify after any change.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install --upgrade pip setuptools wheel \
+    && python -m pip install \
+        torch==2.10.0 \
+        torchvision==0.25.0 \
+        torchaudio==2.10.0 \
+        --index-url https://download.pytorch.org/whl/cu130
+
+COPY requirements.txt /tmp/wan2gp-requirements.txt
+
+# The vendor-pinned development build was absent during validation. The CUDA 13
+# release below installed on ARM64. These optional packages had no ARM64 wheel
+# and the certified Nexus text-to-video route does not import them.
+RUN sed -i 's/onnxruntime-gpu==1.25.0.dev20260210001/onnxruntime-gpu==1.26.0/' /tmp/wan2gp-requirements.txt \
+    && sed -i '/^torchcodec==/d; /^decord;/d; /^taichi$/d' /tmp/wan2gp-requirements.txt
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install -r /tmp/wan2gp-requirements.txt
+
+WORKDIR /workspace/Wan2GP

@@ -53,6 +53,8 @@ isProject: false
 ## Visual Direction
 
 - 1920×1080, 30 fps
+- Expected duration: `[seconds or driven by approved audio]`
+- Intended audio: `[voice/music/silent]`; set `project.json` `renderMuted: true` for silent work
 - Color arc: [accent start] in early scenes → [accent end] in closing scenes
 - One backdrop per scene in `public/images/`
 - Logo watermark from Scene 2; full lockup in close
@@ -88,5 +90,6 @@ Routing rules:
 6. Record the execution-time Higgsfield cost estimate emitted before create and verify it against the approved plan
 7. Scrub generated clips and approve/reject their start, middle, end, and intervening motion
 8. Build composition scene by scene
-9. Configure `qa.frames` in `project.json`, run `npm run qa:layout`, inspect the frames, then run `npm run qa:layout -- -MarkReviewed`
-10. `npm run render:whatsapp`
+9. Keep every `useCurrentFrame()` consumer inside the `<Sequence>` whose local timing it uses; inspect both sides of each crossfade
+10. Configure `qa.frames` in `project.json`, run `npm run qa:layout`, inspect the frames, then run `npm run qa:layout -- -MarkReviewed`
+11. Set `expectedDurationSeconds`, run `npm run render:whatsapp`, and record the render script's `ffprobe` verification

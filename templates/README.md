@@ -32,6 +32,8 @@ npm run test:video-router
 
 Always run `video:plan` first. Exact UI/text/logo/diagram work remains Remotion or static. Simple non-exact shots can use enabled, certified WanGP. Scores at or above `8` can use enabled Higgsfield only when the job has `cloudPolicy: allowed` and the run has `--approve-paid`; `denied` routes automatic complex work to the deterministic fallback and rejects explicit Higgsfield. Automatic routes to disabled providers also use the deterministic fallback, while explicit disabled-provider requests error. Approved paid execution estimates cost before create and records it, but the 70% balance fraction is operator-reviewed because provider schemas vary. Local unavailability resolves to `static`; a generation error stops for diagnosis; neither becomes a silent paid fallback. A DGX Spark is eligible only after its worker passes memory, certification, and smoke checks; see [WANGP.md](../WANGP.md).
 
+For fixed-length work, set `expectedDurationSeconds`. Set `renderMuted: true` when the deliverable should contain no audio. The render script checks the finished MP4 with `ffprobe`, including frame count and audio-stream intent. Place components that call `useCurrentFrame()` inside their `<Sequence>` so fades use sequence-relative frames.
+
 ## Adding a new template
 
 1. Create `templates/<template-name>/` with the files above.

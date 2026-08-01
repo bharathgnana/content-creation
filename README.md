@@ -87,6 +87,7 @@ Content_Creation/
 8. **Visual QA is a gate** — configure `qa.frames`, inspect `npm run qa:layout` outputs, and mark the review before a timestamped deliverable render.
 9. **Generated video is never trusted blindly** — plan the route first, sample and scrub every generated clip, and exclude invented text or unstable visuals. Follow [WANGP.md](WANGP.md) or [HIGGSFIELD.md](HIGGSFIELD.md) for the selected provider.
 10. **Paid fallback is never implicit** — local unavailability resolves to a static/Remotion treatment; only `--approve-paid` authorizes planned Higgsfield work for that run.
+11. **Verify the finished container:** Set `expectedDurationSeconds`, use `renderMuted: true` for silent work, and require `ffprobe` to confirm duration, frame count, dimensions, fps, and audio-stream intent.
 
 ## Prerequisites
 

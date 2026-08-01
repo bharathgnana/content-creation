@@ -222,7 +222,10 @@ test("WanGP adapter uses the trusted-profile worker contract without network acc
       );
     }
     if (url.endsWith("/v1/jobs/worker-job-1")) {
-      return Response.json({ job: { id: "worker-job-1", status: "succeeded" } });
+      return Response.json({
+        job: { id: "worker-job-1", status: "succeeded" },
+        result_url: "/v1/jobs/worker-job-1/result",
+      });
     }
     if (url.endsWith("/v1/jobs/worker-job-1/result")) {
       return Response.json({
@@ -315,6 +318,31 @@ test("WanGP has a separate artifact timeout and cancels timed-out generation", a
     (error) =>
       error instanceof WanGpJobError &&
       /artifact download timed out after 5ms/.test(error.message),
+  );
+});
+
+test("WanGP rejects a JSON response from an artifact URL", async (t) => {
+  const projectRoot = await temporaryProject(t);
+  const outputPath = path.join(projectRoot, "public", "footage", "wrong-media.mp4");
+  const fetchImpl = async (url, options = {}) => {
+    if (url.endsWith("/readyz")) return Response.json({ ready: true });
+    if (url.endsWith("/v1/jobs") && options.method === "POST") {
+      return Response.json({
+        job: { id: "wrong-media-job", status: "succeeded" },
+        artifacts: [{ download_url: "/v1/artifacts/wrong-media" }],
+      });
+    }
+    if (url.endsWith("/v1/artifacts/wrong-media")) {
+      return Response.json({ error: "this is a manifest, not an MP4" });
+    }
+    throw new Error(`Unexpected fake request: ${url}`);
+  };
+  const provider = createWanGpProvider({ fetchImpl, requestTimeoutMs: 1_000 });
+  await assert.rejects(
+    provider.generate({ job: { id: "wrong-media", prompt: "slow shot" }, outputPath }),
+    (error) =>
+      error instanceof WanGpJobError &&
+      /artifact download returned application\/json instead of media/.test(error.message),
   );
 });
 

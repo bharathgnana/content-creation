@@ -34,7 +34,9 @@ Update todo `status:` fields in the plan file YAML frontmatter as you work (`pen
 - Cloud-denied jobs and deterministic routes: `[none or IDs + routes]`
 - WanGP URL: `http://127.0.0.1:8765`
 - WanGP worker ready and certified: `[yes/no/not checked]`
-- Worker memory/certification/smoke-test evidence: `[available memory + path/result]`
+- Worker image/profile/digest: `[image tag + profile name + digest]`
+- Worker memory/certification/smoke-test evidence: `[available memory + certificate path + smoke job ID + probed media values + visual result]`
+- Interrupted/failed WanGP jobs and retry revision keys: `[none or job IDs + disposition]`
 - Planned Higgsfield jobs and current estimate: `[none or IDs + estimate]`
 - Execution-time Higgsfield cost estimates: `[none or IDs + recorded estimates]`
 - 70% operator balance comparison: `[not applicable or balance + calculation]`
@@ -49,6 +51,7 @@ Do not interpret a prior run's paid approval as current authority. If the local 
 - TTS: edge-tts (`python scripts/generate_voiceover.py`)
 - No remotion-media / Suno / ElevenLabs MCP unless configured
 - ffmpeg and ffprobe on PATH
+- If the host lacks ffmpeg, use `scripts/qa-generated-video.ps1 -DockerImage <certified-worker-image>`
 - WanGP is usable only when `/readyz` reports ready and certified; NVIDIA detection alone is not sufficient
 - DGX Spark requires the available-memory gate, certified worker, and successful smoke test in `WANGP.md`
 - Higgsfield is paid and blocked unless a person approves the reviewed routes and costs for that run
@@ -61,6 +64,11 @@ out/{{OUTPUT_PREFIX}}_YYYYMMDD_HHMMSS.mp4
 out/{{OUTPUT_PREFIX}}_WhatsApp_YYYYMMDD_HHMMSS.mp4
 out/render_YYYYMMDD_HHMMSS.log
 ```
+
+- Intended audio: `[voice/music/silent]`
+- `renderMuted`: `[true for silent / false for intended audio]`
+- Expected duration, frame count, dimensions, and fps: `[values from project.json/composition]`
+- Final `ffprobe` result: `[duration + streams + frame count + dimensions + fps]`
 
 ## Acceptance checklist
 
@@ -75,4 +83,5 @@ out/render_YYYYMMDD_HHMMSS.log
 - [ ] Every generated clip scrubbed and its start/middle/end plus intervening motion approved
 - [ ] Paid jobs, if any, have explicit approval, manual 70% balance review, execution-time cost estimate, and job IDs recorded without private result URLs
 - [ ] WhatsApp version ≤16 MB
+- [ ] Final metadata matches duration, frame count, dimensions, fps, and intended audio-stream state
 - [ ] Plan file todos all `completed`

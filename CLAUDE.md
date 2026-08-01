@@ -33,6 +33,13 @@ The default policy is `hybrid-local-first-v1`. Apply it to every job in `video-j
 
 Provider choice does not waive generated-asset QA. Follow [WANGP.md](WANGP.md) for local operations and [HIGGSFIELD.md](HIGGSFIELD.md) for cost estimation and paid authorization.
 
+## Remotion timing and media checks
+
+- Mount a component that calls `useCurrentFrame()` inside its `<Sequence>`. A component that calls the hook before returning a `<Sequence>` reads composition frames, which shifts fades and can create black gaps.
+- Give generated footage a finite `durationInFrames`. Use reviewed first and last stills for bookends, then overlap the still and video opacity ramps for crossfades.
+- Set `project.json` `renderMuted: true` for a silent deliverable. Remotion can add an empty AAC track when a media component appears in the composition; AAC padding changed a 300-frame, 30 fps test from a 10.000-second picture to a 10.048-second MP4 container.
+- Set `expectedDurationSeconds` for fixed-length deliverables. The render script probes duration, dimensions, frame rate, frame count, and audio-stream intent before it reports success.
+
 ## Output naming (mandatory)
 
 Never write `final.mp4`, `render_final.log`, or similar. All outputs use timestamps:
@@ -57,6 +64,9 @@ Each project has a `project.json`:
   "outputPrefix": "Acme_Intro",
   "voice": "en-IN-PrabhatNeural",
   "voiceRate": "-4%",
+  "renderMuted": false,
+  "expectedDurationSeconds": null,
+  "durationToleranceSeconds": 0.05,
   "videoGeneration": {
     "policyVersion": "hybrid-local-first-v1",
     "complexityThreshold": 8,
